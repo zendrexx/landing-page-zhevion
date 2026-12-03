@@ -6,6 +6,7 @@ import type { CSSProperties, KeyboardEvent, RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HomeProjectMontage } from "@/components/landing/HomeProjectMontage";
 import { HomeProjectVisual } from "@/components/landing/HomeProjectVisual";
+import { GROCERY } from "@/lib/content";
 import { HOME_PROJECTS, type HomeProject } from "@/lib/home-projects";
 
 const headline = [
@@ -217,11 +218,11 @@ function ProjectDrawerContent({
     <>
       <header className="zv-project-drawer-header">
         <a
-          href={project.href}
+          href={project.drawerHref}
           target={project.external ? "_blank" : undefined}
           rel={project.external ? "noreferrer" : undefined}
         >
-          <span aria-hidden>↗</span> Expand
+          <span aria-hidden>↗</span> {project.key === "zebite" ? "Visit Zebite" : "Expand"}
         </a>
         <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close project preview">
           ×
@@ -262,14 +263,26 @@ function ProjectDrawerContent({
             </dl>
           </section>
 
-          <a
-            href={project.href}
-            target={project.external ? "_blank" : undefined}
-            rel={project.external ? "noreferrer" : undefined}
-            className="zv-project-drawer-cta"
-          >
-            View full project <span aria-hidden>→</span>
-          </a>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <a
+              href={project.drawerHref}
+              target={project.external ? "_blank" : undefined}
+              rel={project.external ? "noreferrer" : undefined}
+              className="zv-project-drawer-cta"
+            >
+              {project.key === "zebite" ? "Visit Zebite" : "View full project"} <span aria-hidden>→</span>
+            </a>
+            {project.key === "zebite" && GROCERY.store.googlePlay && (
+              <a
+                href={GROCERY.store.googlePlay}
+                target="_blank"
+                rel="noreferrer"
+                className="zv-project-drawer-cta"
+              >
+                Get it on Google Play <span aria-hidden>↗</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </>

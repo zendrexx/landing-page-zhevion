@@ -11,8 +11,6 @@ import { trackCTA } from "@/lib/analytics";
  *   - next      → no URL, but named in `next` → emphasized "Up next" hint
  *                 (still not a link — it just signals which store lands first)
  *   - coming    → no URL → muted "Coming soon" badge
- *
- * Today both apps are pre-launch; Zebite's Google Play is marked `next`.
  */
 type StoreKey = "googlePlay" | "appStore";
 type Tone = "grocery" | "forge";

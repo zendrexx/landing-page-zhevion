@@ -46,7 +46,7 @@ function RepForgeProject() {
 }
 
 function MoreWork() {
-  return <section className="mt-[clamp(88px,12vw,160px)] border-t border-ink/20 pb-[35px] pt-6" aria-labelledby="more-work-heading"><h2 id="more-work-heading" className="text-[clamp(2.3rem,4.5vw,4.25rem)] font-extrabold tracking-[-.055em]">More work</h2><div className="mt-8 grid gap-5 sm:grid-cols-3">{moreWork.map((project) => <a key={project.key} href={project.href} target="_blank" rel="noreferrer" className="group block"><div className="relative aspect-[4/3] overflow-hidden rounded-card border border-ink/10 bg-paper-deep"><Image src={project.image} alt="" fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" /></div><p className="mt-3 text-base font-extrabold tracking-[-.025em]">{project.name}</p></a>)}</div></section>;
+  return <section className="mt-[clamp(88px,12vw,160px)] border-t border-ink/20 pb-[35px] pt-6" aria-labelledby="more-work-heading"><h2 id="more-work-heading" className="text-[clamp(2.3rem,4.5vw,4.25rem)] font-extrabold tracking-[-.055em]">More work</h2><div className="mt-8 grid gap-5 sm:grid-cols-3">{moreWork.map((project) => <article key={project.key}><div className="relative aspect-[4/3] overflow-hidden rounded-card border border-ink/10 bg-paper-deep"><Image src={project.image} alt="" fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" /></div><h3 className="mt-3 text-base font-extrabold tracking-[-.025em]">{project.name}</h3></article>)}</div></section>;
 }
 
 type StudioProduct = typeof GROCERY | typeof FORGE;
@@ -56,9 +56,28 @@ export type PortfolioProject = Extract<(typeof PROJECTS)[number], { kind: "Portf
 // above; these keep the complete work index independently useful.
 export function ProductProjectCard({ product, number, category, screenIndexes, tone, reverse = false }: { product: StudioProduct; number: string; category: string; screenIndexes: [number, number]; tone: "grocery" | "forge"; reverse?: boolean }) {
   const screens = screenIndexes.map((index) => product.screens[index]!);
-  return <article className={`grid gap-6 border-t border-[var(--zv-theme-border)] pt-6 lg:grid-cols-2 lg:items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}><div><p className="text-sm font-semibold text-[var(--zv-theme-tertiary)]">{number} / {category}</p><h3 className="mt-4 text-4xl font-extrabold tracking-[-.055em]">{product.name}</h3><p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--zv-theme-secondary)]">{product.pitch}</p>{product.learnMoreHref ? <a href={product.learnMoreHref} className="mt-5 inline-block text-sm font-bold text-[var(--zv-theme-fg)] underline decoration-current/30 underline-offset-4">View project →</a> : null}</div><div className={`dark-panel flex gap-4 overflow-hidden rounded-card p-5 ${tone === "grocery" ? "bg-forest-500" : ""}`}>{screens.map((screen) => <DeviceFrame key={screen.src} src={screen.src} alt={screen.alt} imgWidth={product.screenSize.w} imgHeight={product.screenSize.h} width={210} chrome={product.screenChrome} bandIncluded={product.screenBandIncluded} sizes="210px" className="min-w-0" />)}</div></article>;
+  return (
+    <article className={`grid gap-6 border-t border-[var(--zv-theme-border)] pt-6 lg:grid-cols-2 lg:items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
+      <div>
+        <p className="text-sm font-semibold text-[var(--zv-theme-tertiary)]">{number} / {category}</p>
+        <h3 className="mt-4 text-4xl font-extrabold tracking-[-.055em]">{product.name}</h3>
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--zv-theme-secondary)]">{product.pitch}</p>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold empty:hidden [&>a]:underline [&>a]:decoration-current/30 [&>a]:underline-offset-4">
+          {product.learnMoreHref && <a href={product.learnMoreHref}>Visit {product.name} <span aria-hidden>→</span></a>}
+          {product.store.googlePlay && (
+            <a href={product.store.googlePlay} target="_blank" rel="noreferrer">
+              Get it on Google Play <span aria-hidden>↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+      <div className={`dark-panel flex gap-4 overflow-hidden rounded-card p-5 ${tone === "grocery" ? "bg-forest-500" : ""}`}>
+        {screens.map((screen) => <DeviceFrame key={screen.src} src={screen.src} alt={screen.alt} imgWidth={product.screenSize.w} imgHeight={product.screenSize.h} width={210} chrome={product.screenChrome} bandIncluded={product.screenBandIncluded} sizes="210px" className="min-w-0" />)}
+      </div>
+    </article>
+  );
 }
 
 export function PortfolioBigCard({ project, number, reverse = false }: { project: PortfolioProject; number: string; reverse?: boolean }) {
-  return <article className={`grid gap-6 border-t border-[var(--zv-theme-border)] pt-6 lg:grid-cols-2 lg:items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}><div><p className="text-sm font-semibold text-[var(--zv-theme-tertiary)]">{number} / Portfolio work</p><h3 className="mt-4 text-3xl font-extrabold tracking-[-.05em]">{project.name}</h3><p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--zv-theme-secondary)]">{project.summary}</p><p className="mt-4 text-sm font-semibold text-[var(--zv-theme-secondary)]">{project.tags.join(" · ")}</p><a href={project.href} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-bold text-[var(--zv-theme-fg)] underline decoration-current/30 underline-offset-4">View project →</a></div><div className="relative aspect-[16/10] overflow-hidden rounded-card border border-[var(--zv-theme-border)] bg-[var(--zv-theme-offset)]"><Image src={project.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></div></article>;
+  return <article className={`grid gap-6 border-t border-[var(--zv-theme-border)] pt-6 lg:grid-cols-2 lg:items-center ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}><div><p className="text-sm font-semibold text-[var(--zv-theme-tertiary)]">{number} / Portfolio work</p><h3 className="mt-4 text-3xl font-extrabold tracking-[-.05em]">{project.name}</h3><p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--zv-theme-secondary)]">{project.summary}</p><p className="mt-4 text-sm font-semibold text-[var(--zv-theme-secondary)]">{project.tags.join(" · ")}</p></div><div className="relative aspect-[16/10] overflow-hidden rounded-card border border-[var(--zv-theme-border)] bg-[var(--zv-theme-offset)]"><Image src={project.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></div></article>;
 }

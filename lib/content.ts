@@ -89,17 +89,10 @@ export const GROCERY = {
     "Plan a week of meals and groceries around what's already in your pantry. The AI looks at what you own first and only buys what's missing, cutting waste and overspending.",
   platforms: "iOS · Android · Built with Flutter",
   learnMoreHref: "https://zebite.zhevion.com", // dedicated Zebite landing page
-  // Store links. Both are null ("coming soon") while the app is still in
-  // development. `next: "googlePlay"` promotes the Play badge to an "Up next"
-  // hint — the store expected to launch first. When the Play listing goes
-  // live, set googlePlay to
-  // "https://play.google.com/store/apps/details?id=com.zhevion.grocery"
-  // (Zebite's real Android applicationId); set appStore once the iOS listing
-  // exists.
   store: {
-    googlePlay: null as string | null,
+    googlePlay: "https://play.google.com/store/apps/details?id=com.zhevion.zebite&pcampaignid=web_share",
     appStore: null as string | null,
-    next: "googlePlay" as "googlePlay" | "appStore" | null,
+    next: null as "googlePlay" | "appStore" | null,
   },
   features: [
     {
@@ -499,7 +492,7 @@ export const PROJECTS = [
     summary: GUANZON_PROJECT.summary,
     image: GUANZON_PROJECT.image,
     tags: ["Java", "JavaFX", "MySQL"],
-    href: US.people[0].href,
+    href: null,
   },
   {
     key: "safetycrib",
@@ -510,7 +503,7 @@ export const PROJECTS = [
       "An infant safety system that uses computer vision to detect vomiting events, combining a YOLO-based detection model with a React Native mobile application.",
     image: "/work/safetycrib.png",
     tags: ["Computer vision", "YOLO", "React Native"],
-    href: "https://aldrin.zhevion.com",
+    href: null,
   },
   {
     key: "rgm",
@@ -521,7 +514,7 @@ export const PROJECTS = [
       "A full-stack e-commerce platform built for a local furniture business, featuring product browsing, cart and ordering functionality, Stripe payments, and MongoDB.",
     image: "/work/rgm.png",
     tags: ["E-commerce", "Stripe", "MongoDB"],
-    href: "https://aldrin.zhevion.com",
+    href: null,
   },
   {
     key: "beru",
@@ -532,7 +525,7 @@ export const PROJECTS = [
       "An interactive mental-health-focused web application that combines a 3D digital world, real-time communication, and immersive user interactions.",
     image: "/work/beru.jpg",
     tags: ["3D world", "Real-time", "Web app"],
-    href: "https://aldrin.zhevion.com",
+    href: null,
   },
 ] as const;
 

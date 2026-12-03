@@ -1661,10 +1661,7 @@ html.has-cursor select {
 }
 
 .zv-montage-panel--guanzon .zv-montage-image {
-  inset: 28% -28% 18%;
-  border-radius: 8px;
-  background: #f4f1eb;
-  box-shadow: 0 18px 45px rgba(82, 35, 17, 0.2);
+  inset: 0;
 }
 
 .zv-montage-panel--safetycrib .zv-montage-image {
@@ -1856,7 +1853,6 @@ html.has-cursor select {
   min-height: 48px;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 3rem;
   border-radius: 16px;
   background: #f7f7f7;
   padding-inline: 1.25rem;
@@ -2028,27 +2024,30 @@ html.has-cursor select {
 }
 
 .zv-work-item {
+  position: relative;
   border-bottom: 1px solid var(--zv-border);
+  padding-block: 3rem;
+  transition: background-color 0.3s;
 }
 
 .zv-work-item:first-child {
   border-top: 1px solid var(--zv-border);
 }
 
-.zv-work-card-link {
-  display: block;
-  padding-block: 3rem;
-  color: inherit;
-  transition: background-color 0.3s;
+.zv-work-card-link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
 }
 
-.zv-work-card-link:hover,
-.zv-work-card-link:focus-visible {
+.zv-work-item:has(.zv-work-card-link:is(:hover, :focus-visible)) {
   background: var(--zv-theme-hover);
 }
 
-.zv-work-card-link:focus-visible {
-  outline-offset: -4px;
+.zv-work-store-link {
+  position: relative;
+  z-index: 2;
 }
 
 .zv-work-item-grid {
@@ -2139,7 +2138,6 @@ html.has-cursor select {
   min-height: 44px;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 1.5rem;
   border: 1px solid var(--zv-border);
   border-radius: 16px;
   padding-inline: 1rem;
@@ -2165,8 +2163,7 @@ html.has-cursor select {
   transition: transform 0.6s cubic-bezier(0.2, 1, 0.2, 1);
 }
 
-.zv-work-card-link:hover .zv-work-visual .zv-project-visual,
-.zv-work-card-link:focus-visible .zv-work-visual .zv-project-visual {
+.zv-work-item:has(.zv-work-card-link:is(:hover, :focus-visible)) .zv-work-visual .zv-project-visual {
   transform: scale(1.012);
 }
 

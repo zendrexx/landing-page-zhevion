@@ -11,7 +11,8 @@ export type HomeProject = {
   category: string;
   headline: string;
   teaser: string;
-  href: string;
+  drawerHref: string;
+  workHref?: string;
   external?: boolean;
   thumbnail: string;
   thumbnailAlt: string;
@@ -70,8 +71,8 @@ export const HOME_PROJECTS = [
     category: "Zhevion product · Mobile app",
     headline: GROCERY.pitch,
     teaser: "Smarter groceries, planned around you.",
-    href: "/work/zebite",
-    external: false,
+    drawerHref: GROCERY.learnMoreHref,
+    workHref: GROCERY.learnMoreHref,
     // The four clickable cards below the hero copy are landscape thumbnails.
     // The portrait crop is used separately by HomeProjectMontage below them.
     thumbnail: "/hero/zebite_landscape.png",
@@ -103,7 +104,7 @@ export const HOME_PROJECTS = [
     category: "Portfolio work · Computer vision",
     headline: "A computer-vision infant safety system paired with a React Native mobile application.",
     teaser: "Computer vision for infant safety.",
-    href: safetyCrib.href,
+    drawerHref: "https://aldrin.zhevion.com",
     external: true,
     thumbnail: safetyCrib.image,
     thumbnailAlt: "SafetyCrib mobile and desktop product screens.",
@@ -132,8 +133,7 @@ export const HOME_PROJECTS = [
     category: GUANZON_PROJECT.category,
     headline: GUANZON_PROJECT.divisions,
     teaser: "Inventory requests and approvals.",
-    href: "/work/guanzon",
-    external: false,
+    drawerHref: "/work/guanzon",
     thumbnail: GUANZON_PROJECT.image,
     thumbnailAlt: GUANZON_PROJECT.alt,
     facts: [
@@ -156,8 +156,7 @@ export const HOME_PROJECTS = [
     category: "Zhevion product · Mobile app",
     headline: `${FORGE.pitch} ${FORGE.features[0].title}, ${FORGE.features[1].title.toLowerCase()}, and progress tracking.`,
     teaser: FORGE.pitch,
-    href: "/work/repforge",
-    external: false,
+    drawerHref: "/work/repforge",
     thumbnail: "/hero/repforge_landscape.png",
     thumbnailAlt: "RepForge strength-training app shown across phone screens.",
     heroMedia: {

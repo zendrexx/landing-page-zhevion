@@ -54,8 +54,8 @@ export function HomeProjectMontage() {
                 alt=""
                 fill
                 priority={index === 2}
-                sizes="(min-width: 1280px) 25vw, 50vw"
-                className={project.visual.fit === "contain" ? "object-contain" : "object-cover"}
+                sizes="(min-width: 1536px) 1370px, (min-width: 768px) 95vw, 85vw"
+                className="object-cover object-left"
               />
             </div>
           )}
