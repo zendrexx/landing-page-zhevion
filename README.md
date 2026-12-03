@@ -11,7 +11,7 @@ OG image, and the "What is Zhevion" bento grid.
 
 ## Stack
 
-- **Next.js 15 (App Router) + TypeScript + Tailwind CSS** — chosen over static
+- **Next.js 16 (App Router) + TypeScript + Tailwind CSS** — chosen over static
   HTML for componentized sections and typed content.
 - **Supabase Auth + Postgres** — the shared publishing dashboard uses individual
   email/password accounts and RLS-protected, per-site publication records.
