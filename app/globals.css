@@ -1433,10 +1433,11 @@ html.has-cursor select {
 }
 
 .zv-home-menu-button {
-  width: 68px;
+  width: 48px;
+  flex: 0 0 auto;
   border: 1px solid var(--zv-border);
   background: var(--zv-bg);
-  letter-spacing: 0.13em;
+  color: var(--zv-fg);
 }
 
 .zv-home-nav-cta:hover,
@@ -2656,10 +2657,6 @@ html.has-cursor select {
 
   .zv-home-nav-cta {
     display: none;
-  }
-
-  .zv-home-menu-button {
-    width: 48px;
   }
 
   .zv-work-facts {

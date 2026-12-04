@@ -127,7 +127,23 @@ export function HomeNav() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((current) => !current)}
           >
-            <span aria-hidden>{open ? "×" : "•••"}</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
+              {open ? (
+                <path
+                  d="m5 5 8 8m0-8-8 8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <g fill="currentColor">
+                  <circle cx="4" cy="9" r="1.5" />
+                  <circle cx="9" cy="9" r="1.5" />
+                  <circle cx="14" cy="9" r="1.5" />
+                </g>
+              )}
+            </svg>
           </button>
         </div>
       </div>
